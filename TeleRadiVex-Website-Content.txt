@@ -1,0 +1,549 @@
+TELERADIVEX — WEBSITE CONTENT
+Multipage static website · 7 pages
+Sectioned by page title
+
+Generated: 2 December 2026
+Source: TeleRadiVex-Multipage
+
+Each section begins with the page's exact document title and meta description.
+Labels in square brackets describe where the copy appears on the page; they are
+not website copy.
+
+
+CONTENTS
+
+01  Home
+    TeleRadiVex — Teleradiology reporting for MRI, CT, X-ray & Ultrasound
+
+02  Scans we read
+    Scans we read — MRI, CT, X-ray & Ultrasound reporting | TeleRadiVex
+
+03  Why TeleRadiVex
+    Why TeleRadiVex — radiology support that fits your workflow
+
+04  How it works
+    How it works — scan to report in four steps | TeleRadiVex
+
+05  FAQ
+    FAQ — teleradiology reporting questions | TeleRadiVex
+
+06  Careers
+    Careers — report with TeleRadiVex from anywhere
+
+07  Contact
+    Contact TeleRadiVex — get a free demo
+
+
+================================================================================
+PAGE 01 — HOME
+Page title: TeleRadiVex — Teleradiology reporting for MRI, CT, X-ray & Ultrasound
+File: index.html
+Meta description: TeleRadiVex gives imaging centres a 24×7 team of seasoned
+radiologists. Send a study, receive a peer-reviewed report — MRI, CT, X-ray and
+ultrasound, any hour.
+================================================================================
+
+[PAGE HERO]
+
+Status badge: Radiologists on call right now
+
+H1: Your scans, read by experts around the clock.
+
+Subheading:
+TeleRadiVex is a global teleradiology outsourcing and radiology support
+provider. We help hospitals, diagnostic imaging centres and radiology groups
+scale MRI, CT, X-ray and ultrasound reporting without losing quality.
+
+Buttons: Get a free demo | See what we report
+
+Proof points:
+• Works with your PACS/RIS
+• Peer-reviewed reports
+• Nights, weekends, holidays
+
+
+[CAPABILITY STRIP]
+
+• 24×7 coverage, every day
+• MRI · CT · X-ray · Ultrasound
+• Plugs into PACS/RIS
+• Peer-reviewed, signed reports
+
+
+[KEY FACTS]
+
+24/7 — Radiologist coverage
+4 — Imaging modalities
+365 — Days a year, no breaks
+100% — Remote, from anywhere
+
+Icons: clock (blue), scan frame (violet), calendar (amber) and globe (green) —
+colourful gradient tiles aligned right on each card.
+
+
+[OUR EXPERTISE]
+
+H2: Our expertise (displayed in uppercase)
+Intro: Teleradiology reporting from board-certified radiologists — accurate,
+timely and secure reads across MRI, CT, X-ray and ultrasound, every hour of
+every day.
+
+Card 01 — Advanced imaging interpretation
+Image: expertise-7089020.jpg (MRI brain scan on a workstation screen)
+Precise teleradiology reporting across MRI, CT, X-ray and ultrasound — clear
+findings behind every clinical decision.
+Link: Contact Us → contact.html
+
+Card 02 — 24/7 rapid reporting
+Image: expertise-7580292.jpg (reporting form on a clipboard)
+Round-the-clock radiology reporting covers every shift, including after-hours
+and urgent cases, so your facility always has timely access to expert reports.
+Link: Contact Us → contact.html
+
+Card 03 — Subspecialty consultation
+Image: expertise-4021775.jpg (clinician with arms crossed)
+Subspecialty teleradiology consultation in neuroradiology, oncology and women's
+imaging for complex, high-stakes cases.
+Link: Contact Us → contact.html
+
+Entrance animation: cards fade in from right, up (300 ms delay) and from left
+(600 ms delay); heading and intro fade up.
+
+
+[GLOBAL REPORTING NETWORK]
+
+Eyebrow: Global reporting network
+H2: Reports flow in from every time zone.
+Paragraph: One accountable hub in India keeps reporting moving for centres
+worldwide — overnight, at weekends and whenever your volume spikes.
+
+Map caption: TeleRadiVex Hub · India
+Map note: Illustrative routes from 12 reporting cities
+
+
+[WHAT YOU GET]
+
+Eyebrow: What you get
+H2: Support for every shift and every case
+Paragraph: One partner for routine reads, urgent overnights and the quiet second
+opinion that changes a plan.
+Button: Talk to our team
+
+Checklist:
+• Setup & platform help
+• Routine reads
+• STAT & emergency
+• All four modalities
+• Day & night cover
+• Weekend cover
+• Quality audits
+• In-depth image review
+• Second opinions
+• Sub-speciality readers
+• Volume-based plans
+
+
+[EXPLORE] (last section before the footer)
+
+Eyebrow: Explore
+H2: The whole service, one page at a time
+Intro: Jump straight to the detail you need — modalities, workflow, answers or
+a conversation with our team.
+
+Cards:
+
+01 — Scans we read
+MRI, CT, X-ray and ultrasound, read by radiologists with sub-speciality depth.
+Link: See modalities
+
+02 — Why us
+PACS/RIS integration, peer review, 24×7 cover and secure handling — built
+around your workflow.
+Link: Why teams choose us
+
+03 — How it works
+Connect, send, review, receive — a four-step handover that fits how your
+department already runs.
+Link: See the workflow
+
+04 — FAQ
+Hours, modalities, data protection and volume — answered before you send your
+first study.
+Link: Read the FAQ
+
+05 — Careers
+Remote reporting, flexible shifts and a peer-reviewed team. Apply in a minute.
+Link: Apply to join
+
+06 — Contact
+Tell us your volumes and hours. We'll shape a plan around your centre.
+Link: Start a conversation
+
+
+================================================================================
+PAGE 02 — SCANS WE READ
+Page title: Scans we read — MRI, CT, X-ray & Ultrasound reporting | TeleRadiVex
+File: scans.html
+Meta description: MRI, CT, X-ray and ultrasound interpreted by sub-speciality
+radiologists. See the scans TeleRadiVex reports for imaging centres and
+hospitals.
+================================================================================
+
+[PAGE HERO]
+
+Eyebrow: Modalities
+H1: Scans we read, without the wait.
+Subheading: MRI, CT, X-ray and ultrasound — reported by sub-speciality
+radiologists who know what your referring clinicians need to see.
+Buttons: Talk to our team | WhatsApp us
+
+
+[MODALITIES]
+
+Eyebrow: What we report
+H2: Four scan types, one trusted team
+Intro: Whether it's a late-night trauma CT or a routine chest film, our
+radiologists give your clinicians findings they can act on.
+
+Cards:
+
+Modality 01 — MRI
+Brain, spine, joints and body imaging interpreted with sub-speciality depth.
+Tags: Neuro · MSK · Body
+
+Modality 02 — CT Scan
+Fast, sharp reads for emergencies, stroke, trauma and cancer follow-ups.
+Tags: Emergency · Oncology
+
+Modality 03 — X-ray
+Quick, dependable chest and bone reporting, ready when the doctor needs it.
+Tags: Chest · Skeletal
+
+Modality 04 — Ultrasound
+Clear reports for abdomen, pregnancy, vascular and small-part scans.
+Tags: Abdomen · Obstetric
+
+
+[WHAT YOU GET]
+
+Eyebrow: What you get
+H2: Support for every shift and every case
+Paragraph: One partner for routine reads, urgent overnights and the quiet second
+opinion that changes a plan.
+Button: Talk to our team
+
+Checklist:
+• Setup & platform help
+• Routine reads
+• STAT & emergency
+• All four modalities
+• Day & night cover
+• Weekend cover
+• Quality audits
+• In-depth image review
+• Second opinions
+• Sub-speciality readers
+• Volume-based plans
+
+
+================================================================================
+PAGE 03 — WHY TELERADIVEX
+Page title: Why TeleRadiVex — radiology support that fits your workflow
+File: why-us.html
+Meta description: PACS/RIS integration, peer-reviewed reports, 24×7 cover and
+secure handling. See why imaging centres choose TeleRadiVex as their reporting
+partner.
+================================================================================
+
+[PAGE HERO]
+
+Eyebrow: The difference
+H1: A reporting partner your clinicians can lean on.
+Subheading: You keep the relationship with your patients. We take the reporting
+load off your team, quietly and to a standard you can rely on.
+Buttons: Talk to our team | See the workflow
+
+
+[WHY TELERADIVEX]
+
+Eyebrow: Why TeleRadiVex
+H2: More than a reporting service. A teammate.
+Paragraph: We step into your workflow quietly, so your patients get answers
+sooner and your doctors never wait on a read.
+Button: Chat with us
+
+Feature cards:
+• Plugs into your PACS/RIS — No change to how your team works today.
+• Double-checked reports — Peer review keeps every finding dependable.
+• Quick turnaround — Urgent cases are moved to the front.
+• Always awake — Nights, weekends and holidays covered.
+• Grows with you — From a few scans to thousands a month.
+• Secure by design — Patient data stays protected end to end.
+
+
+[FOUR FEATURES]
+
+Eyebrow: Four features
+H2: What every report is built on.
+Intro: Four capabilities work together on every study — from the first image
+to the signed report.
+
+Feature 01 — Artificial Intelligence
+Implementing AI to enhance accuracy, efficiency and quality.
+
+Feature 02 — Experienced Radiologists
+Board-certified experts delivering accurate interpretations.
+
+Feature 03 — Cutting-Edge Technology
+Advanced tools ensure fast and efficient reporting.
+
+Feature 04 — Compliant Workflow
+HIPAA-compliant processes that keep patient data secure.
+
+
+[CLOSING CTA]
+
+H2: Ready for reporting that fits your day?
+Paragraph: Start with a short conversation about your scan volumes, modalities
+and the hours you need covered. We'll take it from there.
+Buttons: Talk to our team | WhatsApp us
+
+
+================================================================================
+PAGE 04 — HOW IT WORKS
+Page title: How it works — scan to report in four steps | TeleRadiVex
+File: how-it-works.html
+Meta description: Connect, send, review, receive. A short, repeatable
+teleradiology handover designed to fit the way your radiology department
+already runs.
+================================================================================
+
+[PAGE HERO]
+
+Eyebrow: Our process
+H1: A handover that fits how your centre already runs.
+Subheading: Four steps from upload to signed report, built around the systems
+your team already uses.
+Buttons: Talk to our team | See what we read
+
+
+[HOW IT WORKS]
+
+Eyebrow: How it works
+H2: Scan to report, in four moves
+Intro: A short, repeatable handover — designed to fit the way your department
+already runs.
+
+Steps:
+
+01 — Connect
+We link with your imaging system.
+
+02 — Send
+Upload studies, urgent or routine.
+
+03 — Review
+A matched radiologist studies it.
+
+04 — Receive
+A verified report returns to you.
+
+Status line (advances with the active step; steps are clickable):
+
+Step 01 · Seamless PACS and DICOM bridge connected
+Step 02 · Encrypted study transfer with priority triage
+Step 03 · Subspecialty radiologist matched and reviewing
+Step 04 · Signed structured report delivered to EHR
+
+
+[WHAT YOU GET]
+
+Eyebrow: What you get
+H2: Support for every shift and every case
+Paragraph: One partner for routine reads, urgent overnights and the quiet second
+opinion that changes a plan.
+Button: Talk to our team
+
+Checklist:
+• Setup & platform help
+• Routine reads
+• STAT & emergency
+• All four modalities
+• Day & night cover
+• Weekend cover
+• Quality audits
+• In-depth image review
+• Second opinions
+• Sub-speciality readers
+• Volume-based plans
+
+
+================================================================================
+PAGE 05 — FAQ
+Page title: FAQ — teleradiology reporting questions | TeleRadiVex
+File: faq.html
+Meta description: Answers on reporting hours, modalities, data protection,
+second opinions and volume — the questions imaging centres ask TeleRadiVex
+first.
+================================================================================
+
+[PAGE HERO]
+
+Eyebrow: Good to know
+H1: Clear answers, before you commit.
+Subheading: Straight answers on turnaround, security, modalities and volume — so
+you can decide with confidence.
+Buttons: Ask our team | WhatsApp us
+
+
+[QUESTIONS]
+
+Eyebrow: Questions
+H2: Before you send your first study
+Intro: The things imaging centres usually ask us first.
+
+Q: How do we send studies to you?
+A: Through your existing PACS/RIS or a secure upload link — whichever fits your
+workflow. Nothing changes for your team on the floor.
+
+Q: What are your reporting hours?
+A: Around the clock. Nights, weekends and public holidays are covered, and
+urgent studies move to the front of the queue.
+
+Q: Which modalities do you report?
+A: MRI, CT, X-ray and ultrasound — including sub-speciality reads for neuro,
+MSK and body imaging.
+
+Q: How is patient data protected?
+A: Studies move through encrypted, access-controlled channels and patient data
+stays protected end to end.
+
+Q: Can you keep up with our volume?
+A: Yes. Plans scale from a few scans a week to thousands a month, with capacity
+added as your centre grows.
+
+Q: Do you offer second opinions?
+A: We do. Our radiologists review existing studies and return a second-opinion
+report your clinicians can act on.
+
+
+[CLOSING CTA]
+
+H2: Still have a question?
+Paragraph: Call, message us on WhatsApp, or send a note through the contact page.
+We'll answer before you send your first study.
+Buttons: Talk to our team | WhatsApp us
+
+
+================================================================================
+PAGE 06 — CAREERS
+Page title: Careers — report with TeleRadiVex from anywhere
+File: careers.html
+Meta description: Join a remote-first teleradiology team with flexible shifts
+and peer-reviewed reporting. Apply for radiologist and other roles at
+TeleRadiVex.
+================================================================================
+
+[PAGE HERO]
+
+Eyebrow: Join the team
+H1: A reporting practice that fits your life.
+Subheading: Good reporting takes focus. We're building a remote team that
+protects yours.
+Buttons: Apply below | How we work
+
+
+[CAREERS]
+
+Eyebrow: Careers
+H2: Read with us, from wherever you are.
+Lead: We're building a team of radiologists who care about clear, dependable
+reporting. If that sounds like you, send us an application — it takes a minute.
+
+Points:
+• Remote-first — Report from wherever you're based.
+• Flexible shifts — Choose the hours that fit your life.
+• Peer-reviewed team — Every report is checked, every day.
+
+
+[CAREER APPLICATION FORM]
+
+H3: Career application
+Description: Apply for available positions at TeleRadiVex.
+Required note: * Indicates required question
+
+Fields:
+• Full name * — placeholder: Dr. Anita Rao
+• Email * — placeholder: you@example.com
+• Subject * — placeholder: Application — Radiologist
+• Choose position * — Radiologist / Other
+  When "Other" is selected, a text field appears with the placeholder: Your role
+• Message — placeholder: Tell us about your experience, sub-speciality or
+  availability.
+
+Privacy note: Your details are used only to consider your application. Sending
+opens WhatsApp with your application ready to review.
+
+Buttons: Submit application | Clear form
+
+
+================================================================================
+PAGE 07 — CONTACT
+Page title: Contact TeleRadiVex — get a free demo
+File: contact.html
+Meta description: Talk to TeleRadiVex about teleradiology reporting for your
+imaging centre. Call, WhatsApp or send your details for a free demo.
+================================================================================
+
+[CONTACT]
+
+Eyebrow: Let's talk
+H1: Give your centre a radiology team that never sleeps.
+Lead: Share a few details and we'll shape a plan around your scan volumes.
+
+Contact methods:
+• India — +91 98765 43210
+• WhatsApp — +91 79066 01161 — Fastest reply — Message us on WhatsApp
+
+
+[REQUEST A CALLBACK FORM]
+
+H3: Request a callback
+Description: Send your details on WhatsApp — we'll take it from there.
+
+Fields:
+• Your name * — placeholder: Dr. Anita Rao
+• Email * — placeholder: you@centre.com
+• Phone * — placeholder: +91 98765 43210
+• Centre name — placeholder: City Imaging Centre
+• How can we help? — placeholder: Monthly scan volume, modalities, hours you
+  need covered…
+
+Privacy note: Your details are used only to reply to this enquiry. Sending opens
+WhatsApp with your message ready to review.
+
+Button: Send on WhatsApp
+
+
+================================================================================
+APPENDIX — SHARED FOOTER
+Appears on all seven pages
+================================================================================
+
+Brand line:
+TeleRadiVex
+Remote radiology reporting for imaging centres — MRI, CT, X-ray and ultrasound,
+read by consultants.
+
+Contact:
+• +91 98765 43210
+• WhatsApp — +91 79066 01161
+
+Coverage:
+• 24×7, 365 days
+• Nights & weekends
+• Remote, worldwide
+
+Copyright:
+© 2026 TeleRadiVex. All rights reserved.
+Built for imaging centres worldwide.

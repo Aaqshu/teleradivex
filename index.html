@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07121f">
+<title>TeleRadiVex — Teleradiology reporting for MRI, CT, X-ray &amp; Ultrasound</title>
+<meta name="description" content="TeleRadiVex gives imaging centres a 24×7 team of seasoned radiologists. Send a study, receive a peer-reviewed report — MRI, CT, X-ray and ultrasound, any hour.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TeleRadiVex — Teleradiology reporting for MRI, CT, X-ray &amp; Ultrasound">
+<meta property="og:description" content="TeleRadiVex gives imaging centres a 24×7 team of seasoned radiologists. Send a study, receive a peer-reviewed report — MRI, CT, X-ray and ultrasound, any hour.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.9v2.2a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.3 2 2 0 0 1 3.1 1.1h2.2a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L6.6 8.8a16 16 0 0 0 6 6l1.1-1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.4-2.9 7.6-7 9.8-4.1-2.2-7-5.4-7-9.8V5.8z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2z"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M16 7h5v5"/></symbol>
+    <symbol id="i-layer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.1"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.7-7.9 5.5 5.5 0 0 1 10.6-1.6A3.9 3.9 0 0 1 17.5 18z"/><path d="M12 12v6M9.5 14.5L12 12l2.5 2.5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M3 12h4l2-4 3 8 2-4h7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.2"/><path d="M22 20v-2a4 4 0 0 0-3-3.9M16.5 4.1a3.2 3.2 0 0 1 0 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  </defs>
+</svg>
+<!-- ============ Header ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="TeleRadiVex — home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/>
+          </linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="11" fill="url(#brandGrad)"/>
+        <path d="M8 21h6l3-8 5 15 3-7h7" fill="none" stroke="#041220" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Tele<em>Radi</em>Vex</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <ul>
+          <li><a href="scans.html">Scans we read</a></li>
+          <li><a href="why-us.html">Why us</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="careers.html">Careers</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="contact.html">Start now</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" id="menuBtn">
+        <svg class="icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div>
+      <nav aria-label="Mobile">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="scans.html">Scans we read</a></li>
+          <li><a href="why-us.html">Why us</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary" href="contact.html">Start now</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ Hero ============ -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Radiologists on call right now</span>
+
+        <h1>Your scans, read by experts <span class="accent">around the clock</span>.</h1>
+
+        <p class="hero-sub">TeleRadiVex is a global teleradiology outsourcing and radiology support provider. We help hospitals, diagnostic imaging centres and radiology groups scale MRI, CT, X-ray and ultrasound reporting without losing quality.</p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://wa.me/917906601161">
+            Get a free demo
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="scans.html">See what we report</a>
+        </div>
+
+        <ul class="hero-proof">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Works with your PACS/RIS</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Peer-reviewed reports</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Nights, weekends, holidays</li>
+        </ul>
+      </div>
+
+      <!-- Decorative product mockup -->
+      <div class="console-wrap">
+      <div class="console" aria-hidden="true">
+        <div class="console-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="console-title">MRI · Brain · T2 axial</span>
+          <span class="console-live"><span class="dot"></span>Reading</span>
+        </div>
+
+        <div class="console-body">
+          <div class="thumbs">
+            <span>
+              <img src="assets/images/mri-brain-t2.jpg" alt="" width="900" height="900" loading="lazy" decoding="async">
+            </span>
+            <span>
+              <img src="assets/images/ct-abdomen.jpg" alt="" width="914" height="720" loading="lazy" decoding="async">
+            </span>
+            <span>
+              <img src="assets/images/xray-chest.jpg" alt="" width="900" height="1029" loading="lazy" decoding="async">
+            </span>
+          </div>
+
+          <div class="slice">
+            <img src="assets/images/mri-brain-t2.jpg" alt="" width="900" height="900"
+                 fetchpriority="high" decoding="async">
+            <span class="slice-brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="slice-tag tl">Axial · 4.0 mm</span>
+            <span class="slice-tag br">Series 6 / 14</span>
+            <span class="slice-scale"><b></b>W 750 · L 350</span>
+            <span class="slice-note">Illustrative</span>
+          </div>
+
+          <div class="report">
+            <div class="report-head">
+              <h3>Report</h3>
+              <span class="badge-signed"><svg><use href="#i-check"/></svg>Signed</span>
+            </div>
+            <dl>
+              <div>
+                <dt>Indication</dt>
+                <dd>Headache</dd>
+              </div>
+              <div>
+                <dt>Findings</dt>
+                <dd>
+                  <span class="report-lines">
+                    <span class="line w1"></span>
+                    <span class="line w2"></span>
+                    <span class="line w3"></span>
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>Impression</dt>
+                <dd>No acute intracranial abnormality.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+        <span class="console-float cf-peer" aria-hidden="true">
+          <svg aria-hidden="true"><use href="#i-check"/></svg>Peer-reviewed
+        </span>
+        <span class="console-float cf-live" aria-hidden="true">
+          <span class="dot"></span>24×7 reading
+        </span>
+      </div>
+    </div>
+
+    <!-- Capability strip -->
+    <ul class="capstrip">
+      <li class="cap"><svg aria-hidden="true"><use href="#i-clock"/></svg><span><b>24×7</b> coverage, every day</span></li>
+      <li class="cap"><svg aria-hidden="true"><use href="#i-scan"/></svg><span>MRI · CT · X-ray · <b>Ultrasound</b></span></li>
+      <li class="cap"><svg aria-hidden="true"><use href="#i-plug"/></svg><span>Plugs into <b>PACS/RIS</b></span></li>
+      <li class="cap"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Peer-reviewed, <b>signed reports</b></span></li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ============ Stats ============ -->
+<section class="stats" aria-label="Key facts">
+  <svg class="pulse-rule" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 26H170l16 0 9-15 11 30 9-15H420l22 0 11-19 13 38 11-19H760l18 0 9-16 11 32 9-16H1010l20 0 9-11 9 22 9-11H1200"/>
+  </svg>
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat stat--blue reveal">
+        <b><span data-count="24">24</span>/7</b>
+        <span class="stat-label">Radiologist coverage</span>
+        <span class="stat-icon" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>
+      </div>
+      <div class="stat stat--violet reveal">
+        <b><span data-count="4">4</span></b>
+        <span class="stat-label">Imaging modalities</span>
+        <span class="stat-icon" aria-hidden="true"><svg><use href="#i-scan"/></svg></span>
+      </div>
+      <div class="stat stat--amber reveal">
+        <b><span data-count="365">365</span></b>
+        <span class="stat-label">Days a year, no breaks</span>
+        <span class="stat-icon" aria-hidden="true"><svg><use href="#i-calendar"/></svg></span>
+      </div>
+      <div class="stat stat--emerald reveal">
+        <b><span data-count="100">100</span>%</b>
+        <span class="stat-label">Remote, from anywhere</span>
+        <span class="stat-icon" aria-hidden="true"><svg><use href="#i-globe"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Modality marquee ============ -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee">
+    <ul class="marquee-track">
+      <li>MRI reporting</li>
+      <li>CT reporting</li>
+      <li>X-ray reporting</li>
+      <li>Ultrasound reporting</li>
+      <li>Peer-reviewed</li>
+      <li>24×7 cover</li>
+      <li>PACS/RIS ready</li>
+      <li>Nights &amp; weekends</li>
+    </ul>
+    <ul class="marquee-track" aria-hidden="true">
+      <li>MRI reporting</li>
+      <li>CT reporting</li>
+      <li>X-ray reporting</li>
+      <li>Ultrasound reporting</li>
+      <li>Peer-reviewed</li>
+      <li>24×7 cover</li>
+      <li>PACS/RIS ready</li>
+      <li>Nights &amp; weekends</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ============ Our expertise ============ -->
+<section class="section expertise" id="expertise" aria-labelledby="expertise-title">
+  <div class="container">
+    <div class="expertise-head">
+      <h2 id="expertise-title" class="reveal">Our expertise</h2>
+      <p class="reveal" style="--d:120ms">Teleradiology reporting from board-certified radiologists — accurate, timely and secure reads across MRI, CT, X-ray and ultrasound, every hour of every day.</p>
+    </div>
+
+    <div class="expertise-grid">
+      <article class="expertise-card reveal from-right">
+        <span class="expertise-media">
+          <img src="assets/images/expertise-7089020.jpg" width="1200" height="800" alt="MRI brain scan displayed on a radiology workstation screen" loading="lazy" decoding="async">
+        </span>
+        <div class="expertise-card-body">
+          <h3>Advanced imaging interpretation</h3>
+          <p>Precise teleradiology reporting across MRI, CT, X-ray and ultrasound — clear findings behind every clinical decision.</p>
+          <a class="expertise-link" href="contact.html">Contact Us <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+      <article class="expertise-card reveal" style="--d:300ms">
+        <span class="expertise-media">
+          <img src="assets/images/expertise-7580292.jpg" width="1200" height="800" alt="Clinical reporting form on a clipboard with a pen" loading="lazy" decoding="async">
+        </span>
+        <div class="expertise-card-body">
+          <h3>24/7 rapid <br>reporting</h3>
+          <p>Round-the-clock radiology reporting covers every shift, including after-hours and urgent cases, so your facility always has timely access to expert reports.</p>
+          <a class="expertise-link" href="contact.html">Contact Us <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+      <article class="expertise-card reveal from-left" style="--d:600ms">
+        <span class="expertise-media">
+          <img src="assets/images/expertise-4021775.jpg" width="1200" height="800" alt="Healthcare professional with arms crossed wearing scrubs and a stethoscope" loading="lazy" decoding="async">
+        </span>
+        <div class="expertise-card-body">
+          <h3>Subspecialty consultation</h3>
+          <p>Subspecialty teleradiology consultation in neuroradiology, oncology and women’s imaging for complex, high-stakes cases.</p>
+          <a class="expertise-link" href="contact.html">Contact Us <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Global reporting network ============ -->
+<section class="section section-tight network" id="network" aria-labelledby="network-title">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow reveal">Global reporting network</span>
+      <h2 id="network-title" class="reveal">Reports flow in from every time zone.</h2>
+      <p class="reveal">One accountable hub in India keeps reporting moving for centres worldwide — overnight, at weekends and whenever your volume spikes.</p>
+    </div>
+
+    <div class="network-card reveal">
+      <div class="network-map" aria-hidden="true">
+        <svg id="worldMapSvg" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <defs>
+            <radialGradient id="netIndiaGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.4" />
+              <stop offset="55%" stop-color="#67e8f9" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#67e8f9" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="netHubBadgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#075985" />
+              <stop offset="55%" stop-color="#0369a1" />
+              <stop offset="100%" stop-color="#0e7490" />
+            </linearGradient>
+
+            <filter id="netCardShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.18" />
+            </filter>
+
+            <g id="netRadiologyCard" filter="url(#netCardShadow)">
+              <rect x="-17" y="-11" width="34" height="22" rx="3.2" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9" />
+              <rect x="-17" y="-11" width="34" height="3.2" rx="1.5" fill="#0ea5e9" />
+              <rect x="-14.2" y="-5.6" width="11.5" height="13.5" rx="1.5" fill="#0f172a" />
+              <circle cx="-8.5" cy="-1.2" r="2.2" fill="none" stroke="#7dd3fc" stroke-width="0.7" opacity="0.9" />
+              <path d="M-11.5,2.5 Q-8.5,0.5 -5.5,2.5 M-11.2,4.8 Q-8.5,3 -5.8,4.8" fill="none" stroke="#bae6fd" stroke-width="0.75" stroke-linecap="round" />
+              <rect x="-0.5" y="-4.8" width="13.5" height="2" rx="1" fill="#334155" />
+              <rect x="-0.5" y="-1.2" width="10.5" height="1.6" rx="0.8" fill="#94a3b8" />
+              <rect x="-0.5" y="1.8" width="12" height="1.6" rx="0.8" fill="#cbd5e1" />
+              <circle cx="11.5" cy="5.8" r="1.5" fill="#16a34a" />
+            </g>
+          </defs>
+
+          <g id="mapDotsLayer"></g>
+          <g id="indiaDotsLayer"></g>
+          <g id="arcsLayer"></g>
+          <g id="citiesLayer"></g>
+          <g id="burstsLayer"></g>
+          <g id="cardsLayer"></g>
+          <g id="hubLayer"></g>
+        </svg>
+      </div>
+      <p class="network-caption">
+        <span class="network-key">TeleRadiVex Hub · India</span>
+        <span class="network-note">Illustrative routes from 12 reporting cities</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Coverage ============ -->
+<section class="section section-tight section-alt" aria-labelledby="coverage-title">
+  <div class="container">
+    <div class="coverage">
+      <div>
+        <span class="eyebrow">What you get</span>
+        <h2 id="coverage-title">Support for every shift and every case</h2>
+        <p>One partner for routine reads, urgent overnights and the quiet second opinion that changes a plan.</p>
+        <a class="btn btn-primary" href="contact.html">
+          Talk to our team
+          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+
+      <ul class="checklist">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Setup &amp; platform help</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Routine reads</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>STAT &amp; emergency</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>All four modalities</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Day &amp; night cover</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Weekend cover</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quality audits</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>In-depth image review</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Second opinions</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sub-speciality readers</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Volume-based plans</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ Explore ============ -->
+<section class="section" id="explore">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow reveal">Explore</span>
+      <h2 class="reveal">The whole service, one page at a time</h2>
+      <p class="reveal">Jump straight to the detail you need — modalities, workflow, answers or a conversation with our team.</p>
+    </div>
+
+    <div class="explore-grid">
+      <a class="explore-card reveal" href="scans.html">
+        <span class="explore-icon"><svg aria-hidden="true"><use href="#i-scan"/></svg></span>
+        <span class="explore-num" aria-hidden="true">01</span>
+        <h3>Scans we read</h3>
+        <p>MRI, CT, X-ray and ultrasound, read by radiologists with sub-speciality depth.</p>
+        <span class="explore-link">See modalities <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+
+      <a class="explore-card reveal" href="why-us.html">
+        <span class="explore-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <span class="explore-num" aria-hidden="true">02</span>
+        <h3>Why us</h3>
+        <p>PACS/RIS integration, peer review, 24×7 cover and secure handling — built around your workflow.</p>
+        <span class="explore-link">Why teams choose us <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+
+      <a class="explore-card reveal" href="how-it-works.html">
+        <span class="explore-icon"><svg aria-hidden="true"><use href="#i-layer"/></svg></span>
+        <span class="explore-num" aria-hidden="true">03</span>
+        <h3>How it works</h3>
+        <p>Connect, send, review, receive — a four-step handover that fits how your department already runs.</p>
+        <span class="explore-link">See the workflow <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+
+      <a class="explore-card reveal" href="faq.html">
+        <span class="explore-icon"><svg aria-hidden="true"><use href="#i-info"/></svg></span>
+        <span class="explore-num" aria-hidden="true">04</span>
+        <h3>FAQ</h3>
+        <p>Hours, modalities, data protection and volume — answered before you send your first study.</p>
+        <span class="explore-link">Read the FAQ <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+
+      <a class="explore-card reveal" href="careers.html">
+        <span class="explore-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+        <span class="explore-num" aria-hidden="true">05</span>
+        <h3>Careers</h3>
+        <p>Remote reporting, flexible shifts and a peer-reviewed team. Apply in a minute.</p>
+        <span class="explore-link">Apply to join <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+
+      <a class="explore-card reveal" href="contact.html">
+        <span class="explore-icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
+        <span class="explore-num" aria-hidden="true">06</span>
+        <h3>Contact</h3>
+        <p>Tell us your volumes and hours. We’ll shape a plan around your centre.</p>
+        <span class="explore-link">Start a conversation <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="TeleRadiVex — home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="url(#brandGrad)"/>
+            <path d="M8 21h6l3-8 5 15 3-7h7" fill="none" stroke="#041220" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Tele<em>Radi</em>Vex</span>
+        </a>
+        <p>Remote radiology reporting for imaging centres — MRI, CT, X-ray and ultrasound, read by consultants.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="scans.html">Scans we read</a></li>
+          <li><a href="why-us.html">Why TeleRadiVex</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="https://wa.me/917906601161">WhatsApp</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Coverage</h4>
+        <ul>
+          <li>24×7, 365 days</li>
+          <li>Nights &amp; weekends</li>
+          <li>Remote, worldwide</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 TeleRadiVex. All rights reserved.</span>
+      <span>Built for imaging centres worldwide.</span>
+      <span><a href="assets/images/CREDITS.md">Image credits</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/917906601161" aria-label="Chat with TeleRadiVex on WhatsApp" title="Chat on WhatsApp">
+  <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

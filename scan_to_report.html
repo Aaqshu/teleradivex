@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan to Report — Interactive Animated SVG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #f4f9fe 0%, #ffffff 50%, #eef6fc 100%);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .svg-stage {
+      width: 100%;
+      max-width: 1240px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 41, 66, 0.06);
+      background: #f6fafe;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* SVG Typography & Interactive Styles */
+    .root {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      fill: #0A6E9E;
+    }
+
+    .heading {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.9px;
+      fill: #0F172A;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      font-weight: 400;
+      fill: #5B6779;
+    }
+
+    .step-card {
+      cursor: pointer;
+      outline: none;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .step-card[data-step="1"] { animation-delay: 0.06s; }
+    .step-card[data-step="2"] { animation-delay: 0.14s; }
+    .step-card[data-step="3"] { animation-delay: 0.22s; }
+    .step-card[data-step="4"] { animation-delay: 0.30s; }
+
+    .card-inner {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .step-card:hover .card-inner,
+    .step-card:focus-visible .card-inner,
+    .step-card.is-active .card-inner {
+      transform: translateY(-6px);
+    }
+
+    .card-bg {
+      fill: #FFFFFF;
+      stroke: #E3EDF5;
+      stroke-width: 1.25;
+      transition: stroke 0.28s ease, stroke-width 0.28s ease;
+    }
+
+    .step-card:hover .card-bg,
+    .step-card:focus-visible .card-bg {
+      stroke: #7DD3FC;
+      filter: url(#cardShadowActive);
+    }
+
+    .step-card.is-active .card-bg {
+      stroke: #0A76AB;
+      stroke-width: 1.75;
+      filter: url(#cardShadowActive);
+    }
+
+    .badge-ring {
+      fill: none;
+      stroke: #0A76AB;
+      stroke-width: 1.5;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .step-card.is-active .badge-ring {
+      animation: ringPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .badge-circle {
+      fill: url(#badgeGrad);
+      transition: transform 0.3s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .step-card:hover .badge-circle {
+      transform: scale(1.06);
+    }
+
+    .step-card.is-active .badge-circle {
+      fill: url(#badgeActiveGrad);
+    }
+
+    .badge-num {
+      font-size: 16px;
+      font-weight: 700;
+      fill: #0A6E9E;
+      transition: fill 0.25s ease;
+    }
+
+    .step-card.is-active .badge-num {
+      fill: #FFFFFF;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      fill: #0F172A;
+    }
+
+    .card-desc {
+      font-size: 14.5px;
+      font-weight: 400;
+      fill: #5B6779;
+    }
+
+    .icon-stroke {
+      fill: none;
+      stroke: #0A6E9E;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.25s ease;
+    }
+
+    .step-card.is-active .icon-stroke,
+    .step-card:hover .icon-stroke {
+      stroke: #0284C7;
+    }
+
+    .icon-wrap {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .step-card:hover .icon-connect,
+    .step-card.is-active .icon-connect {
+      animation: connectWiggle 1.8s ease-in-out infinite;
+    }
+
+    .step-card:hover .send-arrow,
+    .step-card.is-active .send-arrow {
+      animation: uploadFloat 1.4s ease-in-out infinite;
+    }
+
+    .review-ecg {
+      stroke-dasharray: 28;
+      stroke-dashoffset: 0;
+    }
+
+    .step-card:hover .review-ecg,
+    .step-card.is-active .review-ecg {
+      animation: ecgTrace 1.6s linear infinite;
+    }
+
+    .step-card:hover .receive-check,
+    .step-card.is-active .receive-check {
+      animation: docPulse 1.8s ease-in-out infinite;
+    }
+
+    .connector-base {
+      fill: none;
+      stroke: #D9E8F4;
+      stroke-width: 2;
+      stroke-dasharray: 4 5;
+    }
+
+    .connector-flow {
+      fill: none;
+      stroke: url(#flowGrad);
+      stroke-width: 2.5;
+      stroke-dasharray: 14 28;
+      animation: dashFlow 1.6s linear infinite;
+    }
+
+    .status-pill-bg {
+      fill: #FFFFFF;
+      stroke: #DCEAF5;
+      stroke-width: 1.2;
+    }
+
+    .status-text {
+      font-size: 13px;
+      font-weight: 600;
+      fill: #334155;
+    }
+
+    .status-dot {
+      fill: #0284C7;
+      animation: dotBlink 1.8s ease-in-out infinite;
+    }
+
+    .step-dot {
+      fill: #CBD5E1;
+      cursor: pointer;
+      transition: fill 0.25s ease;
+    }
+
+    .step-dot.is-active {
+      fill: #0284C7;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes ringPulse {
+      0% { opacity: 0.65; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.42); }
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -42; }
+    }
+
+    @keyframes connectWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(-10deg) scale(1.08); }
+    }
+
+    @keyframes uploadFloat {
+      0%, 100% { transform: translateY(1px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    @keyframes ecgTrace {
+      0% { stroke-dashoffset: 28; }
+      100% { stroke-dashoffset: -28; }
+    }
+
+    @keyframes docPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .step-card,
+      .step-card .badge-ring,
+      .connector-flow,
+      .status-dot,
+      .icon-connect,
+      .send-arrow,
+      .review-ecg,
+      .receive-check {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="svg-stage">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 510" width="1240" height="510" role="region" aria-labelledby="title desc">
+      <title id="title">Scan to report, in four moves</title>
+      <desc id="desc">Interactive workflow showing Connect, Send, Review, and Receive steps.</desc>
+
+      <defs>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F6FAFE" />
+          <stop offset="50%" stop-color="#FAFCFF" />
+          <stop offset="100%" stop-color="#F2F8FD" />
+        </linearGradient>
+
+        <radialGradient id="topGlow" cx="50%" cy="15%" r="55%">
+          <stop offset="0%" stop-color="#DCEFFD" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#DCEFFD" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="flowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.2" />
+          <stop offset="50%" stop-color="#0284C7" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.2" />
+        </linearGradient>
+
+        <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#EAF4FB" />
+          <stop offset="100%" stop-color="#DCEEF9" />
+        </linearGradient>
+
+        <linearGradient id="badgeActiveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0A76AB" />
+          <stop offset="100%" stop-color="#075985" />
+        </linearGradient>
+
+        <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="135%">
+          <feOffset dx="0" dy="6" in="SourceAlpha" result="off" />
+          <feGaussianBlur stdDeviation="8" in="off" result="blur" />
+          <feColorMatrix type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.16  0 0 0 0 0.26  0 0 0 0.06 0" in="blur" result="shadow" />
+          <feMerge>
+            <feMergeNode in="shadow" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <filter id="cardShadowActive" x="-12%" y="-12%" width="124%" height="145%">
+          <feOffset dx="0" dy="12" in="SourceAlpha" result="off" />
+          <feGaussianBlur stdDeviation="12" in="off" result="blur" />
+          <feColorMatrix type="matrix" values="0 0 0 0 0.01  0 0 0 0 0.52  0 0 0 0 0.78  0 0 0 0.16 0" in="blur" result="shadow" />
+          <feMerge>
+            <feMergeNode in="shadow" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <filter id="pulseGlow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="2.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      <g class="root">
+        <rect width="1240" height="510" fill="url(#bgGrad)" />
+        <rect width="1240" height="510" fill="url(#topGlow)" />
+
+        <!-- Header -->
+        <g text-anchor="middle">
+          <text x="620" y="54" class="eyebrow">HOW IT WORKS</text>
+          <text x="620" y="102" class="heading">Scan to report, in four moves</text>
+          <text x="620" y="142" class="subtitle">
+            <tspan x="620" dy="0">A short, repeatable handover — designed to fit the way your</tspan>
+            <tspan x="620" dy="26">department already runs.</tspan>
+          </text>
+        </g>
+
+        <!-- Connectors Between Cards -->
+        <g id="connectors">
+          <line x1="322" y1="312" x2="344" y2="312" class="connector-base" />
+          <line x1="322" y1="312" x2="344" y2="312" class="connector-flow" />
+
+          <line x1="609" y1="312" x2="631" y2="312" class="connector-base" />
+          <line x1="609" y1="312" x2="631" y2="312" class="connector-flow" />
+
+          <line x1="896" y1="312" x2="918" y2="312" class="connector-base" />
+          <line x1="896" y1="312" x2="918" y2="312" class="connector-flow" />
+
+          <circle cx="300" cy="312" r="3.5" fill="#0284C7" filter="url(#pulseGlow)">
+            <animate attributeName="cx" values="300;940" dur="3.6s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3.6s" repeatCount="indefinite" />
+          </circle>
+        </g>
+
+        <!-- CARD 01: CONNECT -->
+        <g class="step-card is-active" data-step="1" tabindex="0" role="button" aria-label="Step 1: Connect">
+          <g class="card-inner">
+            <rect x="57" y="206" width="265" height="212" rx="18" class="card-bg" filter="url(#cardShadow)" />
+            <circle cx="105" cy="256" r="24" class="badge-ring" />
+            <circle cx="105" cy="256" r="24" class="badge-circle" />
+            <text x="105" y="262" text-anchor="middle" class="badge-num">01</text>
+
+            <g class="icon-wrap icon-connect" transform="translate(81, 304)">
+              <path class="icon-stroke" d="M8.5 11.5L11.5 8.5M7.2 9.2L5.4 11a3.2 3.2 0 104.5 4.5l1.8-1.8M12.8 10.8l1.8-1.8a3.2 3.2 0 10-4.5-4.5L8.3 6.3" />
+            </g>
+
+            <text x="108" y="320" class="card-title">Connect</text>
+            <text x="81" y="352" class="card-desc">
+              <tspan x="81" dy="0">We link with your</tspan>
+              <tspan x="81" dy="22">imaging system.</tspan>
+            </text>
+          </g>
+        </g>
+
+        <!-- CARD 02: SEND -->
+        <g class="step-card" data-step="2" tabindex="0" role="button" aria-label="Step 2: Send">
+          <g class="card-inner">
+            <rect x="344" y="206" width="265" height="212" rx="18" class="card-bg" filter="url(#cardShadow)" />
+            <circle cx="392" cy="256" r="24" class="badge-ring" />
+            <circle cx="392" cy="256" r="24" class="badge-circle" />
+            <text x="392" y="262" text-anchor="middle" class="badge-num">02</text>
+
+            <g class="icon-wrap" transform="translate(368, 304)">
+              <path class="icon-stroke" d="M6.5 15.5H5.2a3.7 3.7 0 01-.4-7.38A4.8 4.8 0 0114.2 6.8a3.4 3.4 0 011.1 6.62" />
+              <g class="send-arrow">
+                <path class="icon-stroke" d="M10 17V10.5M7.4 12.8L10 10.2l2.6 2.6" />
+              </g>
+            </g>
+
+            <text x="395" y="320" class="card-title">Send</text>
+            <text x="368" y="352" class="card-desc">
+              <tspan x="368" dy="0">Upload studies, urgent</tspan>
+              <tspan x="368" dy="22">or routine.</tspan>
+            </text>
+          </g>
+        </g>
+
+        <!-- CARD 03: REVIEW -->
+        <g class="step-card" data-step="3" tabindex="0" role="button" aria-label="Step 3: Review">
+          <g class="card-inner">
+            <rect x="631" y="206" width="265" height="212" rx="18" class="card-bg" filter="url(#cardShadow)" />
+            <circle cx="679" cy="256" r="24" class="badge-ring" />
+            <circle cx="679" cy="256" r="24" class="badge-circle" />
+            <text x="679" y="262" text-anchor="middle" class="badge-num">03</text>
+
+            <g class="icon-wrap" transform="translate(655, 304)">
+              <path class="icon-stroke" d="M3 7V4.5A1.5 1.5 0 014.5 3H7M13 3h2.5A1.5 1.5 0 0117 4.5V7M17 13v2.5a1.5 1.5 0 01-1.5 1.5H13M7 17H4.5A1.5 1.5 0 013 15.5V13" />
+              <path class="icon-stroke review-ecg" d="M3.5 10.5H6.5L8.3 7L11.2 13.8L13 10.5H16.5" />
+            </g>
+
+            <text x="682" y="320" class="card-title">Review</text>
+            <text x="655" y="352" class="card-desc">
+              <tspan x="655" dy="0">A matched radiologist</tspan>
+              <tspan x="655" dy="22">studies it.</tspan>
+            </text>
+          </g>
+        </g>
+
+        <!-- CARD 04: RECEIVE -->
+        <g class="step-card" data-step="4" tabindex="0" role="button" aria-label="Step 4: Receive">
+          <g class="card-inner">
+            <rect x="918" y="206" width="265" height="212" rx="18" class="card-bg" filter="url(#cardShadow)" />
+            <circle cx="966" cy="256" r="24" class="badge-ring" />
+            <circle cx="966" cy="256" r="24" class="badge-circle" />
+            <text x="966" y="262" text-anchor="middle" class="badge-num">04</text>
+
+            <g class="icon-wrap" transform="translate(942, 304)">
+              <path class="icon-stroke" d="M5 3.5A1.5 1.5 0 016.5 2h5.2L16 6.3V16.5A1.5 1.5 0 0114.5 18h-8A1.5 1.5 0 015 16.5v-13z" />
+              <path class="icon-stroke" d="M11.5 2v4.5H16" />
+              <path class="icon-stroke receive-check" d="M7.8 10.2h5M7.8 13.4h3.4" />
+            </g>
+
+            <text x="969" y="320" class="card-title">Receive</text>
+            <text x="942" y="352" class="card-desc">
+              <tspan x="942" dy="0">A verified report returns</tspan>
+              <tspan x="942" dy="22">to you.</tspan>
+            </text>
+          </g>
+        </g>
+
+        <!-- Interactive Status Bar & Step Dots -->
+        <g transform="translate(0, 448)">
+          <rect x="320" y="0" width="600" height="36" rx="18" class="status-pill-bg" filter="url(#cardShadow)" />
+          <circle cx="344" cy="18" r="4" class="status-dot" />
+          <text id="statusLabel" x="358" y="22.5" class="status-text">Step 01 · Seamless PACS and DICOM bridge connected</text>
+
+          <g id="stepDots">
+            <circle cx="852" cy="18" r="4.5" class="step-dot is-active" data-step="1" />
+            <circle cx="868" cy="18" r="3.5" class="step-dot" data-step="2" />
+            <circle cx="884" cy="18" r="3.5" class="step-dot" data-step="3" />
+            <circle cx="900" cy="18" r="3.5" class="step-dot" data-step="4" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  </main>
+
+  <script>
+    (function () {
+      const steps = {
+        1: "Step 01 · Seamless PACS and DICOM bridge connected",
+        2: "Step 02 · Encrypted study transfer with priority triage",
+        3: "Step 03 · Subspecialty radiologist matched and reviewing",
+        4: "Step 04 · Signed structured report delivered to EHR"
+      };
+
+      const cards = document.querySelectorAll(".step-card");
+      const dots = document.querySelectorAll(".step-dot");
+      const statusLabel = document.getElementById("statusLabel");
+      let activeStep = 1;
+      let autoPlay = true;
+      let timer = null;
+
+      function setStep(stepNum) {
+        activeStep = Number(stepNum);
+        cards.forEach((c) => {
+          c.classList.toggle("is-active", Number(c.dataset.step) === activeStep);
+        });
+        dots.forEach((d) => {
+          const isMatch = Number(d.dataset.step) === activeStep;
+          d.classList.toggle("is-active", isMatch);
+          d.setAttribute("r", isMatch ? "4.5" : "3.5");
+        });
+        if (statusLabel) {
+          statusLabel.textContent = steps[activeStep] || "";
+        }
+      }
+
+      function startCycle() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => {
+          if (!autoPlay) return;
+          const next = activeStep === 4 ? 1 : activeStep + 1;
+          setStep(next);
+        }, 3200);
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          autoPlay = false;
+          setStep(card.dataset.step);
+        });
+        card.addEventListener("mouseleave", () => {
+          autoPlay = true;
+        });
+        card.addEventListener("click", () => {
+          autoPlay = false;
+          setStep(card.dataset.step);
+        });
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            autoPlay = false;
+            setStep(card.dataset.step);
+          }
+        });
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          autoPlay = false;
+          setStep(dot.dataset.step);
+        });
+      });
+
+      setStep(1);
+      startCycle();
+    })();
+  </script>
+</body>
+</html>

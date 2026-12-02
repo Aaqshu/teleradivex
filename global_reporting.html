@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeleRadiVex Hub — Global Radiology Network</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f3f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 1200 / 630;
+      background: radial-gradient(circle at 69% 43%, #fffdf7 0%, #f5f6f8 48%, #eceff3 100%);
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .city-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      fill: #334155;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .arc-path {
+      fill: none;
+      stroke: #d97706;
+      stroke-width: 1.25;
+      stroke-dasharray: 4 4.5;
+      opacity: 0.42;
+    }
+
+    /* Hub pulsing rings */
+    @keyframes hubPulse {
+      0% {
+        transform: scale(0.75);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+    }
+
+    .hub-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hubPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .hub-ring-delayed {
+      animation-delay: 1.2s;
+    }
+
+    /* Arrival burst when a radiology card reaches India */
+    @keyframes arrivalBurst {
+      0% {
+        r: 5;
+        opacity: 0.85;
+        stroke-width: 2.5;
+      }
+      100% {
+        r: 34;
+        opacity: 0;
+        stroke-width: 0.5;
+      }
+    }
+
+    .arrival-burst {
+      fill: none;
+      stroke: #f59e0b;
+      animation: arrivalBurst 0.9s ease-out forwards;
+    }
+
+    /* Highlighted TeleRadiVex Hub pill glow */
+    @keyframes badgeGlow {
+      0%, 100% {
+        filter: drop-shadow(0 4px 14px rgba(217, 119, 6, 0.28));
+      }
+      50% {
+        filter: drop-shadow(0 6px 22px rgba(245, 158, 11, 0.48));
+      }
+    }
+
+    .hub-callout {
+      animation: badgeGlow 3s ease-in-out infinite;
+    }
+
+    .hub-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      fill: #ffffff;
+    }
+
+    .hub-sub {
+      font-size: 8.8px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      fill: #475569;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <svg id="worldMapSvg" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Glow for India Hub -->
+        <radialGradient id="indiaGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45" />
+          <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Highlight gradient for TeleRadiVex Hub badge -->
+        <linearGradient id="hubBadgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#d97706" />
+          <stop offset="55%" stop-color="#f59e0b" />
+          <stop offset="100%" stop-color="#b45309" />
+        </linearGradient>
+
+        <!-- Soft shadow for moving report cards -->
+        <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.18" />
+        </filter>
+
+        <!-- Reusable Radiology Report Card Template -->
+        <g id="radiologyCardTemplate" filter="url(#cardShadow)">
+          <!-- Card Body -->
+          <rect x="-17" y="-11" width="34" height="22" rx="3.2" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9" />
+          <!-- Top Accent Strip -->
+          <rect x="-17" y="-11" width="34" height="3.2" rx="1.5" fill="#f59e0b" />
+          <!-- Left Mini X-Ray / CT Scan Preview -->
+          <rect x="-14.2" y="-5.6" width="11.5" height="13.5" rx="1.5" fill="#0f172a" />
+          <!-- Mini Ribcage / Scan Lines -->
+          <circle cx="-8.5" cy="-1.2" r="2.2" fill="none" stroke="#38bdf8" stroke-width="0.7" opacity="0.9" />
+          <path d="M-11.5,2.5 Q-8.5,0.5 -5.5,2.5 M-11.2,4.8 Q-8.5,3 -5.8,4.8" fill="none" stroke="#bae6fd" stroke-width="0.75" stroke-linecap="round" />
+          <!-- Right Report Text Lines -->
+          <rect x="-0.5" y="-4.8" width="13.5" height="2" rx="1" fill="#334155" />
+          <rect x="-0.5" y="-1.2" width="10.5" height="1.6" rx="0.8" fill="#94a3b8" />
+          <rect x="-0.5" y="1.8" width="12" height="1.6" rx="0.8" fill="#cbd5e1" />
+          <!-- Mini Status Dot -->
+          <circle cx="11.5" cy="5.8" r="1.5" fill="#16a34a" />
+        </g>
+      </defs>
+
+      <!-- Layers -->
+      <g id="mapDotsLayer"></g>
+      <g id="indiaDotsLayer"></g>
+      <g id="arcsLayer"></g>
+      <g id="citiesLayer"></g>
+      <g id="burstsLayer"></g>
+      <g id="cardsLayer"></g>
+      <g id="hubLayer"></g>
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      const svgNS = "http://www.w3.org/2000/svg";
+
+      // Convert [longitude, latitude] -> SVG [x, y]
+      function project(lon, lat) {
+        const x = ((lon + 170) / 355) * 1140 + 30;
+        const y = ((78 - lat) / 136) * 560 + 20;
+        return [x, y];
+      }
+
+      // Landmass polygons in [lon, lat] for dot-matrix world map
+      const worldPolygons = [
+        // North America
+        [
+          [-168, 65], [-162, 70], [-140, 70], [-125, 71], [-110, 70], [-95, 70],
+          [-82, 63], [-78, 52], [-65, 60], [-55, 52], [-60, 46], [-67, 45],
+          [-70, 42], [-75, 35], [-81, 31], [-80, 25], [-82, 27], [-84, 30],
+          [-90, 29], [-97, 26], [-96, 19], [-90, 21], [-87, 21], [-88, 16],
+          [-83, 14], [-83, 10], [-78, 8], [-80, 9], [-85, 11], [-92, 15],
+          [-105, 20], [-110, 24], [-114, 31], [-117, 32], [-122, 37], [-124, 42],
+          [-124, 48], [-130, 54], [-140, 60], [-152, 60], [-162, 55], [-166, 60]
+        ],
+        // Greenland
+        [[-52, 60], [-42, 60], [-33, 68], [-20, 74], [-22, 81], [-45, 83], [-68, 77], [-56, 68]],
+        // South America
+        [
+          [-78, 9], [-72, 12], [-62, 10], [-50, 1], [-35, -6], [-38, -13],
+          [-40, -22], [-48, -26], [-53, -33], [-58, -38], [-65, -43], [-68, -54],
+          [-74, -52], [-73, -42], [-71, -30], [-70, -18], [-77, -12], [-81, -5], [-79, 2]
+        ],
+        // UK & Ireland
+        [[-6, 50], [1, 51], [1, 53], [-2, 58], [-6, 57], [-5, 54]],
+        [[-10, 52], [-6, 52], [-6, 55], [-10, 54]],
+        // Mainland Europe
+        [
+          [-9, 37], [-9, 43], [-2, 43], [-4, 48], [2, 51], [9, 54], [14, 54],
+          [21, 55], [28, 60], [40, 60], [40, 46], [30, 46], [28, 41], [23, 38],
+          [21, 39], [18, 40], [15, 38], [13, 41], [9, 44], [4, 43], [0, 38], [-5, 36]
+        ],
+        // Scandinavia
+        [[5, 60], [10, 58], [13, 56], [18, 59], [22, 65], [29, 70], [20, 70], [12, 66], [6, 62]],
+        // Africa
+        [
+          [-17, 15], [-16, 21], [-12, 28], [-6, 35], [10, 37], [11, 33], [20, 32],
+          [32, 31], [35, 27], [40, 16], [43, 12], [51, 12], [49, 5], [41, -2],
+          [40, -11], [35, -20], [32, -27], [28, -33], [19, -35], [15, -26],
+          [12, -16], [12, -6], [9, 4], [2, 6], [-8, 5], [-14, 10]
+        ],
+        // Madagascar
+        [[49, -12], [50, -18], [47, -25], [44, -25], [44, -18]],
+        // Asia
+        [
+          [27, 41], [36, 42], [41, 41], [40, 47], [48, 46], [52, 55], [60, 65],
+          [70, 72], [95, 76], [125, 73], [155, 70], [178, 66], [163, 60], [160, 52],
+          [142, 54], [140, 48], [132, 43], [128, 39], [128, 35], [125, 39], [121, 39],
+          [122, 32], [118, 25], [109, 20], [109, 12], [104, 10], [102, 13], [103, 2],
+          [100, 5], [98, 12], [96, 16], [92, 21], [88, 22], [80, 14], [77, 8],
+          [72, 20], [68, 23], [62, 25], [56, 26], [50, 29], [56, 23], [59, 22],
+          [54, 17], [45, 13], [41, 16], [35, 29], [35, 36], [27, 37]
+        ],
+        // Japan
+        [[130, 32], [136, 34], [141, 38], [145, 44], [141, 45], [139, 39], [132, 34]],
+        // Southeast Asia Islands
+        [[95, 5], [99, 3], [105, -5], [102, -5], [97, 1]],
+        [[109, 1], [115, 6], [118, 5], [116, -3], [110, -3]],
+        [[106, -6], [114, -7], [114, -8.5], [106, -7.5]],
+        [[120, 18], [122, 18], [126, 8], [122, 6], [120, 14]],
+        // Australia
+        [
+          [114, -22], [122, -17], [130, -12], [136, -12], [136, -15], [141, -16],
+          [142, -11], [146, -18], [153, -26], [150, -37], [141, -38], [136, -35],
+          [129, -32], [121, -34], [115, -34], [113, -26]
+        ],
+        // New Zealand
+        [[173, -35], [178, -38], [175, -42], [168, -46], [166, -45], [172, -40]]
+      ];
+
+      // Dedicated India polygon so India stands out clearly
+      const indiaPolygon = [
+        [68, 24], [71, 28], [74, 32], [75, 36], [79, 34], [81, 30], [88, 27],
+        [92, 28], [96, 28], [95, 24], [92, 22], [89, 22], [87, 21], [85, 19],
+        [80, 14], [79, 10], [77, 8], [75, 12], [73, 18], [72, 21], [69, 22]
+      ];
+
+      const projectedWorld = worldPolygons.map(poly => poly.map(([lon, lat]) => project(lon, lat)));
+      const projectedIndia = indiaPolygon.map(([lon, lat]) => project(lon, lat));
+
+      function pointInPolygon(x, y, poly) {
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i][0], yi = poly[i][1];
+          const xj = poly[j][0], yj = poly[j][1];
+          const intersect = ((yi > y) !== (yj > y)) &&
+            (x < ((xj - xi) * (y - yi)) / ((yj - yi) || 1e-9) + xi);
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+
+      // 1. Render dot-matrix map
+      const mapDotsLayer = document.getElementById("mapDotsLayer");
+      const indiaDotsLayer = document.getElementById("indiaDotsLayer");
+      const step = 7.2;
+
+      for (let x = 25; x <= 1175; x += step) {
+        for (let y = 18; y <= 585; y += step) {
+          const inIndia = pointInPolygon(x, y, projectedIndia);
+          if (inIndia) {
+            const dot = document.createElementNS(svgNS, "circle");
+            dot.setAttribute("cx", x.toFixed(1));
+            dot.setAttribute("cy", y.toFixed(1));
+            dot.setAttribute("r", "2.15");
+            dot.setAttribute("fill", "#f59e0b");
+            dot.setAttribute("opacity", "0.88");
+            indiaDotsLayer.appendChild(dot);
+          } else {
+            let inWorld = false;
+            for (let p = 0; p < projectedWorld.length; p++) {
+              if (pointInPolygon(x, y, projectedWorld[p])) {
+                inWorld = true;
+                break;
+              }
+            }
+            if (inWorld) {
+              const dot = document.createElementNS(svgNS, "circle");
+              dot.setAttribute("cx", x.toFixed(1));
+              dot.setAttribute("cy", y.toFixed(1));
+              dot.setAttribute("r", "1.75");
+              dot.setAttribute("fill", "#c3cad4");
+              mapDotsLayer.appendChild(dot);
+            }
+          }
+        }
+      }
+
+      // 2. Hub target in India
+      const [hubX, hubY] = project(79.0, 21.2); // Central India hub
+      const [indiaSouthX, indiaSouthY] = project(78.5, 7.5); // Tip of India
+
+      // Global origin cities sending radiology reports into India
+      const origins = [
+        { name: "LOS ANGELES, USA", lon: -118.2, lat: 34.0, dx: -10, dy: 15, anchor: "end", type: "MRI", curve: -95 },
+        { name: "TORONTO, CA", lon: -79.4, lat: 43.7, dx: 0, dy: -12, anchor: "middle", type: "X-RAY", curve: -120 },
+        { name: "NEW YORK, USA", lon: -74.0, lat: 40.7, dx: 8, dy: 13, anchor: "start", type: "CT", curve: -105 },
+        { name: "SÃO PAULO, BR", lon: -46.6, lat: -23.5, dx: 10, dy: 12, anchor: "start", type: "CT", curve: -110 },
+        { name: "LONDON, UK", lon: -0.1, lat: 51.5, dx: -8, dy: -10, anchor: "end", type: "MRI", curve: -85 },
+        { name: "BERLIN, DE", lon: 13.4, lat: 52.5, dx: 8, dy: -10, anchor: "start", type: "CT", curve: -78 },
+        { name: "CAIRO, EG", lon: 31.2, lat: 30.0, dx: -8, dy: 14, anchor: "end", type: "X-RAY", curve: -55 },
+        { name: "JOHANNESBURG, ZA", lon: 28.0, lat: -26.2, dx: 0, dy: 16, anchor: "middle", type: "CT", curve: -75 },
+        { name: "DUBAI, UAE", lon: 55.3, lat: 25.2, dx: -10, dy: 13, anchor: "end", type: "MRI", curve: -42 },
+        { name: "SINGAPORE, SG", lon: 103.8, lat: 1.3, dx: 10, dy: 12, anchor: "start", type: "MRI", curve: -55 },
+        { name: "TOKYO, JP", lon: 139.7, lat: 35.7, dx: 10, dy: -6, anchor: "start", type: "CT", curve: -95 },
+        { name: "SYDNEY, AU", lon: 151.2, lat: -33.9, dx: 8, dy: 14, anchor: "start", type: "X-RAY", curve: -85 }
+      ];
+
+      const arcsLayer = document.getElementById("arcsLayer");
+      const citiesLayer = document.getElementById("citiesLayer");
+      const burstsLayer = document.getElementById("burstsLayer");
+      const cardsLayer = document.getElementById("cardsLayer");
+
+      const routes = origins.map((city, idx) => {
+        const [sx, sy] = project(city.lon, city.lat);
+        const mx = (sx + hubX) / 2;
+        const my = (sy + hubY) / 2 + city.curve;
+
+        // Curved dashed path
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", `M ${sx} ${sy} Q ${mx} ${my} ${hubX} ${hubY}`);
+        path.setAttribute("class", "arc-path");
+        arcsLayer.appendChild(path);
+
+        // Origin green dot + subtle halo
+        const halo = document.createElementNS(svgNS, "circle");
+        halo.setAttribute("cx", sx);
+        halo.setAttribute("cy", sy);
+        halo.setAttribute("r", "6");
+        halo.setAttribute("fill", "#16a34a");
+        halo.setAttribute("opacity", "0.18");
+        citiesLayer.appendChild(halo);
+
+        const dot = document.createElementNS(svgNS, "circle");
+        dot.setAttribute("cx", sx);
+        dot.setAttribute("cy", sy);
+        dot.setAttribute("r", "3.2");
+        dot.setAttribute("fill", "#15803d");
+        citiesLayer.appendChild(dot);
+
+        // Origin label
+        const text = document.createElementNS(svgNS, "text");
+        text.setAttribute("x", sx + city.dx);
+        text.setAttribute("y", sy + city.dy);
+        text.setAttribute("text-anchor", city.anchor);
+        text.setAttribute("class", "city-label");
+        text.textContent = city.name;
+        citiesLayer.appendChild(text);
+
+        return {
+          sx, sy, mx, my,
+          type: city.type,
+          // Stagger initial progress so cards continuously arrive from all directions
+          progress: (idx / origins.length),
+          // Increased card speed
+          speed: 0.0048 + (idx % 3) * 0.00075
+        };
+      });
+
+      // 3. Build India Hub + Highlighted "TeleRadiVex Hub" below the India map
+      const hubLayer = document.getElementById("hubLayer");
+
+      // Ambient radial glow over India
+      const ambientGlow = document.createElementNS(svgNS, "circle");
+      ambientGlow.setAttribute("cx", hubX);
+      ambientGlow.setAttribute("cy", hubY);
+      ambientGlow.setAttribute("r", "68");
+      ambientGlow.setAttribute("fill", "url(#indiaGlow)");
+      hubLayer.appendChild(ambientGlow);
+
+      // Pulsing rings on India hub
+      ["hub-ring", "hub-ring hub-ring-delayed"].forEach(cls => {
+        const ring = document.createElementNS(svgNS, "circle");
+        ring.setAttribute("cx", hubX);
+        ring.setAttribute("cy", hubY);
+        ring.setAttribute("r", "12");
+        ring.setAttribute("fill", "none");
+        ring.setAttribute("stroke", "#f59e0b");
+        ring.setAttribute("stroke-width", "1.6");
+        ring.setAttribute("class", cls);
+        hubLayer.appendChild(ring);
+      });
+
+      // Core glowing dot in India
+      const coreOuter = document.createElementNS(svgNS, "circle");
+      coreOuter.setAttribute("cx", hubX);
+      coreOuter.setAttribute("cy", hubY);
+      coreOuter.setAttribute("r", "9.5");
+      coreOuter.setAttribute("fill", "#fbbf24");
+      coreOuter.setAttribute("opacity", "0.45");
+      hubLayer.appendChild(coreOuter);
+
+      const coreInner = document.createElementNS(svgNS, "circle");
+      coreInner.setAttribute("cx", hubX);
+      coreInner.setAttribute("cy", hubY);
+      coreInner.setAttribute("r", "5.5");
+      coreInner.setAttribute("fill", "#d97706");
+      coreInner.setAttribute("stroke", "#ffffff");
+      coreInner.setAttribute("stroke-width", "1.8");
+      hubLayer.appendChild(coreInner);
+
+      // Highlighted Callout directly below the India map: "TeleRadiVex Hub"
+      const badgeX = hubX;
+      const badgeY = indiaSouthY + 34;
+
+      // Subtle dashed pointer connecting India's southern tip to the badge
+      const pointerLine = document.createElementNS(svgNS, "line");
+      pointerLine.setAttribute("x1", indiaSouthX);
+      pointerLine.setAttribute("y1", indiaSouthY + 4);
+      pointerLine.setAttribute("x2", badgeX);
+      pointerLine.setAttribute("y2", badgeY - 19);
+      pointerLine.setAttribute("stroke", "#d97706");
+      pointerLine.setAttribute("stroke-width", "1.4");
+      pointerLine.setAttribute("stroke-dasharray", "3 3");
+      hubLayer.appendChild(pointerLine);
+
+      const badgeGroup = document.createElementNS(svgNS, "g");
+      badgeGroup.setAttribute("class", "hub-callout");
+
+      // Highlighted Pill Background
+      const pill = document.createElementNS(svgNS, "rect");
+      pill.setAttribute("x", badgeX - 104);
+      pill.setAttribute("y", badgeY - 18);
+      pill.setAttribute("width", "208");
+      pill.setAttribute("height", "34");
+      pill.setAttribute("rx", "17");
+      pill.setAttribute("fill", "url(#hubBadgeGrad)");
+      pill.setAttribute("stroke", "#fef3c7");
+      pill.setAttribute("stroke-width", "1.5");
+      badgeGroup.appendChild(pill);
+
+      // Live pulsing indicator dot inside pill
+      const liveDot = document.createElementNS(svgNS, "circle");
+      liveDot.setAttribute("cx", badgeX - 84);
+      liveDot.setAttribute("cy", badgeY - 1);
+      liveDot.setAttribute("r", "4");
+      liveDot.setAttribute("fill", "#fef08a");
+      badgeGroup.appendChild(liveDot);
+
+      // Main Highlighted Title: TeleRadiVex Hub
+      const titleText = document.createElementNS(svgNS, "text");
+      titleText.setAttribute("x", badgeX + 6);
+      titleText.setAttribute("y", badgeY + 4.5);
+      titleText.setAttribute("text-anchor", "middle");
+      titleText.setAttribute("class", "hub-title");
+      titleText.textContent = "TeleRadiVex Hub";
+      badgeGroup.appendChild(titleText);
+
+      // Clean Subtitle right under the pill (IST removed)
+      const subText = document.createElementNS(svgNS, "text");
+      subText.setAttribute("x", badgeX);
+      subText.setAttribute("y", badgeY + 30);
+      subText.setAttribute("text-anchor", "middle");
+      subText.setAttribute("class", "hub-sub");
+      subText.textContent = "INDIA • GLOBAL RADIOLOGY REPORTING";
+      badgeGroup.appendChild(subText);
+
+      hubLayer.appendChild(badgeGroup);
+
+      // 4. Create traveling radiology report card instances
+      const cardNodes = routes.map(route => {
+        const g = document.createElementNS(svgNS, "g");
+
+        const useEl = document.createElementNS(svgNS, "use");
+        useEl.setAttributeNS("http://www.w3.org/1999/xlink", "href", "#radiologyCardTemplate");
+        g.appendChild(useEl);
+
+        // Modality tag text inside each card (CT / MRI / X-RAY)
+        const tag = document.createElementNS(svgNS, "text");
+        tag.setAttribute("x", "0");
+        tag.setAttribute("y", "7.3");
+        tag.setAttribute("font-size", "4.4");
+        tag.setAttribute("font-weight", "800");
+        tag.setAttribute("fill", "#b45309");
+        tag.textContent = route.type;
+        g.appendChild(tag);
+
+        cardsLayer.appendChild(g);
+        return g;
+      });
+
+      function spawnArrivalBurst() {
+        const burst = document.createElementNS(svgNS, "circle");
+        burst.setAttribute("cx", hubX);
+        burst.setAttribute("cy", hubY);
+        burst.setAttribute("class", "arrival-burst");
+        burstsLayer.appendChild(burst);
+        setTimeout(() => burst.remove(), 920);
+      }
+
+      // Quadratic Bezier point helper
+      function getQuadPoint(t, sx, sy, mx, my, ex, ey) {
+        const inv = 1 - t;
+        return {
+          x: inv * inv * sx + 2 * inv * t * mx + t * t * ex,
+          y: inv * inv * sy + 2 * inv * t * my + t * t * ey
+        };
+      }
+
+      // 5. Animation Loop (60fps)
+      let lastTime = performance.now();
+      function animate(now) {
+        const dt = Math.min(now - lastTime, 50);
+        lastTime = now;
+
+        routes.forEach((route, i) => {
+          route.progress += route.speed * (dt / 16.67);
+          if (route.progress >= 1) {
+            route.progress -= 1;
+            spawnArrivalBurst();
+          }
+
+          const t = route.progress;
+          const pos = getQuadPoint(t, route.sx, route.sy, route.mx, route.my, hubX, hubY);
+
+          // Smooth fade-in at origin & gentle shrink into India hub
+          let opacity = 1;
+          let scale = 0.92;
+          if (t < 0.12) {
+            opacity = t / 0.12;
+            scale = 0.65 + (t / 0.12) * 0.27;
+          } else if (t > 0.86) {
+            const rem = (1 - t) / 0.14;
+            opacity = rem;
+            scale = 0.55 + rem * 0.37;
+          }
+
+          const node = cardNodes[i];
+          node.setAttribute("transform", `translate(${pos.x.toFixed(2)}, ${pos.y.toFixed(2)}) scale(${scale.toFixed(3)})`);
+          node.setAttribute("opacity", opacity.toFixed(3));
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
