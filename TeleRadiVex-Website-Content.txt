@@ -2,7 +2,7 @@ TELERADIVEX — WEBSITE CONTENT
 Multipage static website · 7 pages
 Sectioned by page title
 
-Generated: 2 December 2026
+Generated: 6 December 2026
 Source: TeleRadiVex-Multipage
 
 Each section begins with the page's exact document title and meta description.
@@ -523,6 +523,21 @@ Privacy note: Your details are used only to reply to this enquiry. Sending opens
 WhatsApp with your message ready to review.
 
 Button: Send on WhatsApp
+
+
+================================================================================
+APPENDIX — SHARED UTILITY BAR
+Appears above the header on all seven pages
+================================================================================
+
+Email: info@teleradivex.com → mailto:info@teleradivex.com
+Phone: +91 79066 01161 → tel:+917906601161
+WhatsApp: WhatsApp → https://wa.me/917906601161 (hidden below 600px)
+
+Regions (right side, globe icon): Asia | Europe | U.S | Africa
+Shown from 760px wide.
+
+Style: dark blue-to-teal gradient strip, 44px tall on desktop.
 
 
 ================================================================================

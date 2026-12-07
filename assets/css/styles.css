@@ -139,6 +139,39 @@ section{scroll-margin-top:calc(var(--header-h) + 16px)}
 
 .btn-sm{min-height:44px;padding:0 18px;font-size:.9rem}
 
+/* ---------- Utility bar ---------- */
+.topbar{
+  position:relative;z-index:101;
+  background:linear-gradient(100deg,#0a2b52 0%,#0b4d74 48%,#0e6f78 100%);
+  border-bottom:1px solid rgba(255,255,255,.12);
+  color:#d9e8f5;font-size:.8125rem;line-height:1.4;
+}
+.topbar-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  min-height:44px;padding-block:7px;
+}
+.topbar-contact{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;min-width:0}
+.topbar a{
+  display:inline-flex;align-items:center;gap:8px;color:#dbe9f6;text-decoration:none;
+  transition:color var(--t-fast) var(--ease);
+}
+.topbar a:hover{color:#fff}
+.topbar svg{width:16px;height:16px;flex:none;opacity:.92}
+.topbar-regions{display:none;align-items:center;gap:9px;color:#e4f0fa;white-space:nowrap}
+.topbar-regions svg{width:19px;height:19px;opacity:.95}
+.topbar-region{font-weight:500}
+.topbar-sep{opacity:.38}
+@media (min-width:760px){
+  .topbar-regions{display:flex}
+}
+@media (max-width:600px){
+  .topbar{font-size:.78rem}
+  .topbar-inner{min-height:40px}
+  .topbar-contact{gap:4px 12px}
+  .topbar-contact .topbar-wa{display:none}
+  .topbar svg{width:15px;height:15px}
+}
+
 /* ---------- Header ---------- */
 .site-header{
   position:sticky;top:env(safe-area-inset-top,0px);z-index:100;
