@@ -11,9 +11,10 @@ education; they have been cropped, resized and re-compressed for the web.
 | `xray-chest.jpg` | “Normal posteroanterior (PA) chest radiograph (X-ray)” — Mikael Häggström | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg) |
 | `ultrasound-abdomen.jpg` | “Abdominal Ultrasound Full Exam 12” — Ptrump16 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Abdominal_Ultrasound_Full_Exam_12.jpg) |
 | `radiology-workstation.jpg` | “Radiologist working with modern IT system” — Seychelles Nation/Facebook | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Radiologist_working_with_modern_IT_system.jpg) |
-| `expertise-7089020.jpg` | MRI brain scan on a computer screen — Pexels contributor | [Pexels License](https://www.pexels.com/license/) | [Pexels](https://www.pexels.com/photo/7089020/) |
-| `expertise-7580292.jpg` | Form on a clipboard with a pen — Pexels contributor | [Pexels License](https://www.pexels.com/license/) | [Pexels](https://www.pexels.com/photo/7580292/) |
-| `expertise-4021775.jpg` | Healthcare professional with arms crossed — Pexels contributor | [Pexels License](https://www.pexels.com/license/) | [Pexels](https://www.pexels.com/photo/4021775/) |
+| `expertise-advanced-imaging.jpg` | Radiologist reviewing scans on a diagnostic monitor — supplied by site owner | Owner-supplied | — |
+| `expertise-24-7-reporting.jpg` | Report checklist, chest X-ray and stopwatch — supplied by site owner | Owner-supplied | — |
+| `expertise-subspecialty-consultation.jpg` | Radiologist with specialty icons — supplied by site owner | Owner-supplied | — |
+| `logo-mark.png` | TeleRadiVex emblem (cropped from the full logo lockup) — supplied by site owner | Owner-supplied | — |
 
 ## Changes made
 
@@ -23,7 +24,10 @@ education; they have been cropped, resized and re-compressed for the web.
 - `ultrasound-abdomen.jpg`: cropped to the ultrasound fan (520 × 300) to remove
   equipment branding, on-screen language and machine UI overlays, JPEG quality 82.
 - `radiology-workstation.jpg`: re-compressed at JPEG quality 82.
-- `expertise-*.jpg`: downloaded at 1200 × 800 and compressed by the Pexels CDN.
+- `expertise-*.jpg`: owner-supplied images, each cropped to 3:2 and resized to
+  1200 × 800, JPEG quality 85.
+- `logo-mark.png`: emblem cropped from the owner-supplied logo lockup, white
+  background made transparent, resized to 232 × 160.
 
 The adapted images remain under their original licences. Attribution is
 provided here and in the site's visible captions where the image is presented

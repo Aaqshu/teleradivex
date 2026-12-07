@@ -25,6 +25,8 @@
   --accent-soft:#e8f3fa;
   --cyan:#67e8f9;
   --mint:#34d399;
+  --wa:#25d366;          /* official WhatsApp green */
+  --wa-dark:#1da851;
   --danger:#b42318;
 
   /* Night surfaces */
@@ -133,6 +135,7 @@ section{scroll-margin-top:calc(var(--header-h) + 16px)}
 
 .btn-ghost{--btn-bg:transparent;border-color:rgba(255,255,255,.26);color:var(--on-night)}
 .btn-ghost:hover{--btn-bg:rgba(255,255,255,.09);border-color:rgba(255,255,255,.42)}
+.btn-ghost[href*="wa.me"] svg{color:var(--wa)}
 
 .btn-quiet{--btn-bg:var(--surface);border-color:var(--line-strong);color:var(--ink)}
 .btn-quiet:hover{--btn-bg:var(--surface-2);border-color:#b9c8d8}
@@ -157,6 +160,7 @@ section{scroll-margin-top:calc(var(--header-h) + 16px)}
 }
 .topbar a:hover{color:#fff}
 .topbar svg{width:16px;height:16px;flex:none;opacity:.92}
+.topbar .topbar-wa svg{color:var(--wa);opacity:1}
 .topbar-regions{display:none;align-items:center;gap:9px;color:#e4f0fa;white-space:nowrap}
 .topbar-regions svg{width:19px;height:19px;opacity:.95}
 .topbar-region{font-weight:500}
@@ -185,7 +189,7 @@ section{scroll-margin-top:calc(var(--header-h) + 16px)}
   height:var(--header-h);
 }
 .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font-family:var(--font-head);font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
-.brand-mark{width:34px;height:34px;flex:none}
+.brand-mark{width:auto;height:40px;flex:none}
 .brand em{font-style:normal;color:var(--cyan)}
 
 .nav-desktop{display:none}
@@ -216,6 +220,13 @@ section{scroll-margin-top:calc(var(--header-h) + 16px)}
 .menu-btn .icon-close{display:none}
 .site-header[data-open="true"] .menu-btn .icon-menu{display:none}
 .site-header[data-open="true"] .menu-btn .icon-close{display:block}
+@media (max-width:480px){
+  .header-inner{gap:12px}
+  .brand{gap:8px;font-size:1.05rem}
+  .brand-mark{height:34px}
+  .header-actions{gap:8px}
+  .header-actions .btn{white-space:nowrap;padding-inline:14px}
+}
 
 .mobile-menu{
   display:grid;grid-template-rows:0fr;
@@ -830,6 +841,7 @@ html:not(.js) .s2r-flow{animation:none}
   background:rgba(103,232,249,.12);color:var(--cyan);
 }
 .contact-item .ci-icon svg{width:18px;height:18px}
+.contact-item[href*="wa.me"] .ci-icon{background:rgba(37,211,102,.14);color:var(--wa)}
 .contact-item small{display:block;color:#8fa8bd;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 .contact-item b{display:block;font-family:var(--font-head);font-weight:600;font-size:.95rem;color:#fff}
 .contact-item .arrow{margin-left:auto;color:#6d879d;transition:transform var(--t-base) var(--ease),color var(--t-base) var(--ease)}
@@ -952,11 +964,11 @@ html:not(.js) .s2r-flow{animation:none}
   position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));
   z-index:90;display:grid;place-items:center;
   width:56px;height:56px;border-radius:50%;
-  background:#128c7e;color:#fff;
-  box-shadow:0 10px 26px -8px rgba(18,140,126,.75),0 2px 6px rgba(0,0,0,.2);
+  background:var(--wa);color:#fff;
+  box-shadow:0 10px 26px -8px rgba(37,211,102,.55),0 2px 6px rgba(0,0,0,.2);
   transition:transform var(--t-base) var(--ease),background-color var(--t-base) var(--ease);
 }
-.fab:hover{background:#0f766e;transform:translateY(-2px)}
+.fab:hover{background:var(--wa-dark);transform:translateY(-2px)}
 .fab svg{width:26px;height:26px}
 
 /* ---------- Reveal ---------- */

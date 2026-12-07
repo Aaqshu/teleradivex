@@ -133,7 +133,7 @@ Checklist:
 • Setup & platform help
 • Routine reads
 • STAT & emergency
-• All four modalities
+• Multimodalities
 • Day & night cover
 • Weekend cover
 • Quality audits
@@ -141,6 +141,11 @@ Checklist:
 • Second opinions
 • Sub-speciality readers
 • Volume-based plans
+• Secure PACS workflows
+• Fast turn around time
+• Expert case review & Tele consultation
+• Quality Assurance/QA
+• Theme radiology
 
 
 [EXPLORE] (last section before the footer)
@@ -236,7 +241,7 @@ Checklist:
 • Setup & platform help
 • Routine reads
 • STAT & emergency
-• All four modalities
+• Multimodalities
 • Day & night cover
 • Weekend cover
 • Quality audits
@@ -244,6 +249,11 @@ Checklist:
 • Second opinions
 • Sub-speciality readers
 • Volume-based plans
+• Secure PACS workflows
+• Fast turn around time
+• Expert case review & Tele consultation
+• Quality Assurance/QA
+• Theme radiology
 
 
 ================================================================================
@@ -368,7 +378,7 @@ Checklist:
 • Setup & platform help
 • Routine reads
 • STAT & emergency
-• All four modalities
+• Multimodalities
 • Day & night cover
 • Weekend cover
 • Quality audits
@@ -376,6 +386,11 @@ Checklist:
 • Second opinions
 • Sub-speciality readers
 • Volume-based plans
+• Secure PACS workflows
+• Fast turn around time
+• Expert case review & Tele consultation
+• Quality Assurance/QA
+• Theme radiology
 
 
 ================================================================================
