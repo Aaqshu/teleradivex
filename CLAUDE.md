@@ -5,10 +5,11 @@ Static marketing site for TeleRadiVex — a teleradiology reporting company (MRI
 ## Facts an agent must know
 
 - **No build step.** Plain HTML + one CSS file + one JS file. No npm, no framework, no bundler. Edit files directly.
-- **Live URL:** https://aaqshu.github.io/teleradivex/
+- **Live URL:** https://teleradivex.com/ (custom domain, apex + `www`, HTTPS enforced). `aaqshu.github.io/teleradivex/` 301s here.
 - **Repo:** https://github.com/Aaqshu/teleradivex (branch `main`, GitHub Pages from root)
 - **Deploy = `git push` to `main`.** Nothing else. Pages rebuilds in 30–60s. Never introduce a CI/build step.
-- **Hosted at a subpath** (`/teleradivex/`), so **all links and asset paths must be relative** (`assets/css/styles.css`, `scans.html`). Never use leading-slash absolute paths (`/assets/...` or `href="/"`) — they break in production while still looking fine locally.
+- **SEO is domain-absolute:** canonical, `og:url`, `og:image`, sitemap and JSON-LD `@id`s all use `https://teleradivex.com/...`. Changing the domain means updating those in every page plus `sitemap.xml` and `robots.txt`.
+- **All links and asset paths must still be relative** (`assets/css/styles.css`, `scans.html`); never leading-slash absolute paths (`/assets/...` or `href="/"`). Relative paths keep local preview and production identical.
 - **Copy source of truth:** `TeleRadiVex-Website-Content.txt`. Approved wording lives there; do not invent medical claims, certification names, turnaround SLAs, client counts, or phone numbers that are not in it.
 
 ## Pages
@@ -23,7 +24,13 @@ Static marketing site for TeleRadiVex — a teleradiology reporting company (MRI
 | `careers.html` | Careers |
 | `contact.html` | Contact |
 
-Extra: `scan_to_report.html`, `global_reporting.html`.
+Extra: `scan_to_report.html`, `global_reporting.html` (both `noindex, nofollow` — keep them out of search), and `404.html` (served automatically by GitHub Pages for unknown paths).
+
+## SEO files
+
+- `robots.txt` — allow all, points at the sitemap.
+- `sitemap.xml` — the seven public pages; update `lastmod` when a page's content changes and add any new public page.
+- `assets/images/og-image.jpg` — 1200×630 social preview used by every page's `og:image`/`twitter:image`.
 
 ## Structure
 
