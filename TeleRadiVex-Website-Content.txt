@@ -54,12 +54,17 @@ TeleRadiVex is a global teleradiology outsourcing and radiology support
 provider. We help hospitals, diagnostic imaging centres and radiology groups
 scale MRI, CT, X-ray and ultrasound reporting without losing quality.
 
-Buttons: Get a free demo | See what we report
+Buttons: Book Your Consultation | See what we report
 
 Proof points:
 • Works with your PACS/RIS
-• Peer-reviewed reports
+• Preliminary / Pre Reads
+• Registered Radiologists
 • Nights, weekends, holidays
+• Routine Reporting
+• Quality Check & Report Verification
+• Emergency Case Support
+• Average Turnaround Time: 2 Hours
 
 
 [CAPABILITY STRIP]
@@ -72,13 +77,28 @@ Proof points:
 
 [KEY FACTS]
 
-24/7 — Radiologist coverage
-4 — Imaging modalities
-365 — Days a year, no breaks
-100% — Remote, from anywhere
+100+ — Radiology Expert Staff
+50,000+ — Monthly Scan Reports
+99.8% — Report Accuracy
+<30 min — STAT & Emergency TAT
+24/7 — Radiology Coverage
 
-Icons: clock (blue), scan frame (violet), calendar (amber) and globe (green) —
-colourful gradient tiles aligned right on each card.
+Icons: people (blue), stack (violet), target (green), gauge (red) and headset
+(green) — colour-coded tiles aligned right on each card.
+
+
+[TURNAROUND TIME]
+
+Heading: Turnaround Time (TAT)
+Subheading: Reliable, predictable, and tailored to clinical needs.
+
+Cards:
+• STAT / Emergency — ≤ 30 Minutes (red, lightning icon)
+• Routine Cases — 7 - 10 Hours (blue, stack icon)
+• Brain & HRCT — ≤ 2 Hours (violet, brain icon)
+
+Style: dark navy rounded panel placed directly above Our expertise, clock icon
+beside the heading, three colour-bordered cards in a row on desktop.
 
 
 [OUR EXPERTISE]
@@ -145,7 +165,6 @@ Checklist:
 • Fast turn around time
 • Expert case review & Tele consultation
 • Quality Assurance/QA
-• Theme radiology
 
 
 [EXPLORE] (last section before the footer)
@@ -253,7 +272,6 @@ Checklist:
 • Fast turn around time
 • Expert case review & Tele consultation
 • Quality Assurance/QA
-• Theme radiology
 
 
 ================================================================================
@@ -390,23 +408,21 @@ Checklist:
 • Fast turn around time
 • Expert case review & Tele consultation
 • Quality Assurance/QA
-• Theme radiology
 
 
 ================================================================================
 PAGE 05 — FAQ
 Page title: FAQ — teleradiology reporting questions | TeleRadiVex
 File: faq.html
-Meta description: Answers on reporting hours, modalities, data protection,
-second opinions and volume — the questions imaging centres ask TeleRadiVex
-first.
+Meta description: Answers on reporting hours, modalities, turnaround times,
+quality and volume — the questions imaging centres ask TeleRadiVex first.
 ================================================================================
 
 [PAGE HERO]
 
 Eyebrow: Good to know
 H1: Clear answers, before you commit.
-Subheading: Straight answers on turnaround, security, modalities and volume — so
+Subheading: Straight answers on turnaround, quality, modalities and volume — so
 you can decide with confidence.
 Buttons: Ask our team | WhatsApp us
 
@@ -418,28 +434,37 @@ H2: Before you send your first study
 Intro: The things imaging centres usually ask us first.
 
 Q: How do we send studies to you?
-A: Through your existing PACS/RIS or a secure upload link — whichever fits your
-workflow. Nothing changes for your team on the floor.
+A: You can share studies securely through your existing PACS/RIS, DICOM push,
+or our cloud-based platform. We also support VPN or other secure transfer
+options as per your IT policy.
 
 Q: What are your reporting hours?
-A: Around the clock. Nights, weekends and public holidays are covered, and
-urgent studies move to the front of the queue.
+A: We provide 24/7 reporting support, including nights, weekends, and holidays.
 
 Q: Which modalities do you report?
-A: MRI, CT, X-ray and ultrasound — including sub-speciality reads for neuro,
-MSK and body imaging.
+A: We support CT, MRI, X-ray, and Ultrasound (USG) across a wide range of
+routine, urgent, and complex studies.
 
-Q: How is patient data protected?
-A: Studies move through encrypted, access-controlled channels and patient data
-stays protected end to end.
+Q: What is your turnaround time (TAT)?
+A: Our turnaround time is designed to meet clinical needs:
+   • STAT / Emergency cases: Preliminary reporting within ≤ 30 minutes.
+   • Brain CT & HRCT: Reporting within ≤ 2 hours.
+   • Routine cases: Preliminary reports within 7 – 10 hours.
+   • (Final TAT may vary based on study volume and agreed workflow.)
+
+Q: How do you ensure report quality?
+A: All reports go through a structured quality process, including preliminary
+reads, report verification, and quality audits by experienced radiologists to
+ensure accuracy, completeness, and consistency.
 
 Q: Can you keep up with our volume?
-A: Yes. Plans scale from a few scans a week to thousands a month, with capacity
-added as your centre grows.
+A: Yes. Our team and workflows are scalable. We currently support high study
+volumes, including 1,000+ studies per day, with consistent quality and agreed
+TATs.
 
-Q: Do you offer second opinions?
-A: We do. Our radiologists review existing studies and return a second-opinion
-report your clinicians can act on.
+Q: Do you offer a second opinion?
+A: Yes. We provide expertly reviewed second opinions for complex or critical
+cases, based on your clinical requirements.
 
 
 [CLOSING CTA]
@@ -518,7 +543,7 @@ Lead: Share a few details and we'll shape a plan around your scan volumes.
 
 Contact methods:
 • India — +91 98765 43210
-• WhatsApp — +91 79066 01161 — Fastest reply — Message us on WhatsApp
+• WhatsApp — +91 90451 15114 — Fastest reply — Message us on WhatsApp
 
 
 [REQUEST A CALLBACK FORM]
@@ -546,8 +571,8 @@ Appears above the header on all seven pages
 ================================================================================
 
 Email: info@teleradivex.com → mailto:info@teleradivex.com
-Phone: +91 79066 01161 → tel:+917906601161
-WhatsApp: WhatsApp → https://wa.me/917906601161 (hidden below 600px)
+Phone: +91 90451 15114 → tel:+919045115114
+WhatsApp: WhatsApp → https://wa.me/919045115114 (hidden below 600px)
 
 Regions (right side, globe icon): Asia | Europe | U.S | Africa
 Shown from 760px wide.
@@ -567,7 +592,7 @@ read by consultants.
 
 Contact:
 • +91 98765 43210
-• WhatsApp — +91 79066 01161
+• WhatsApp — +91 90451 15114
 
 Coverage:
 • 24×7, 365 days

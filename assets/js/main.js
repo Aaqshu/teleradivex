@@ -96,10 +96,19 @@
   }
 
   /* ---------- Count-up stats ---------- */
+  function formatCount(value, decimals) {
+    var n = decimals ? value : Math.round(value);
+    return n.toLocaleString('en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  }
+
   function animateCount(el) {
-    var target = parseInt(el.getAttribute('data-count'), 10);
+    var target = parseFloat(el.getAttribute('data-count'));
     if (isNaN(target)) return;
-    if (reduceMotion) { el.textContent = target; return; }
+    var decimals = parseInt(el.getAttribute('data-decimals'), 10) || 0;
+    if (reduceMotion) { el.textContent = formatCount(target, decimals); return; }
 
     var start = null;
     var duration = 900;
@@ -107,7 +116,7 @@
       if (start === null) start = ts;
       var p = Math.min((ts - start) / duration, 1);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased);
+      el.textContent = formatCount(target * eased, decimals);
       if (p < 1) window.requestAnimationFrame(tick);
     }
     window.requestAnimationFrame(tick);
@@ -670,7 +679,7 @@
       ].filter(Boolean).join('\n');
 
       submitBtn.disabled = true;
-      window.open('https://wa.me/917906601161?text=' + encodeURIComponent(lines), '_blank', 'noopener');
+      window.open('https://wa.me/919045115114?text=' + encodeURIComponent(lines), '_blank', 'noopener');
       window.setTimeout(function () { submitBtn.disabled = false; }, 1200);
     });
   }
@@ -781,7 +790,7 @@
       ].filter(Boolean).join('\n');
 
       careerSubmit.disabled = true;
-      window.open('https://wa.me/917906601161?text=' + encodeURIComponent(lines), '_blank', 'noopener');
+      window.open('https://wa.me/919045115114?text=' + encodeURIComponent(lines), '_blank', 'noopener');
       window.setTimeout(function () { careerSubmit.disabled = false; }, 1200);
     });
 

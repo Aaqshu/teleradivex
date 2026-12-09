@@ -29,7 +29,7 @@ Extra: `scan_to_report.html`, `global_reporting.html`.
 
 - `assets/css/styles.css` — single stylesheet, ~60 KB, design tokens in `:root` (brand blue/teal, navy, amber accents). All styling changes go here, not inline.
 - `assets/js/main.js` — nav toggle, scroll-reveal (`.reveal` → `.is-in` via IntersectionObserver), counters, smooth anchor scroll.
-- `assets/images/` — JPGs, credits in `assets/images/CREDITS.md`. `assets/favicon.svg`.
+- `assets/images/` — JPGs, credits in `assets/images/CREDITS.md`. Favicons: `assets/favicon.ico`, `assets/favicon-16.png`, `assets/favicon-32.png`, `assets/favicon-192.png`, `assets/apple-touch-icon.png` (generated from `logo-mark.png`).
 
 ## Conventions
 

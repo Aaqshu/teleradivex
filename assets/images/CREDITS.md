@@ -28,6 +28,9 @@ education; they have been cropped, resized and re-compressed for the web.
   1200 × 800, JPEG quality 85.
 - `logo-mark.png`: emblem cropped from the owner-supplied logo lockup, white
   background made transparent, resized to 232 × 160.
+- `assets/favicon.ico`, `favicon-16.png`, `favicon-32.png`, `favicon-192.png`,
+  `apple-touch-icon.png`: generated from the owner-supplied `logo-mark.png`
+  (white rounded tile, LANCZOS downscaling). Derived from the owner's logo.
 
 The adapted images remain under their original licences. Attribution is
 provided here and in the site's visible captions where the image is presented
