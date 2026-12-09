@@ -13,7 +13,7 @@ not website copy.
 CONTENTS
 
 01  Home
-    TeleRadiVex — Teleradiology reporting for MRI, CT, X-ray & Ultrasound
+    TeleRadiVex — Teleradiology for MRI, CT, X-ray & Ultrasound
 
 02  Scans we read
     Scans we read — MRI, CT, X-ray & Ultrasound reporting | TeleRadiVex
@@ -36,7 +36,7 @@ CONTENTS
 
 ================================================================================
 PAGE 01 — HOME
-Page title: TeleRadiVex — Teleradiology reporting for MRI, CT, X-ray & Ultrasound
+Page title: TeleRadiVex — Teleradiology for MRI, CT, X-ray & Ultrasound
 File: index.html
 Meta description: TeleRadiVex gives imaging centres a 24×7 team of seasoned
 radiologists. Send a study, receive a peer-reviewed report — MRI, CT, X-ray and
@@ -542,7 +542,7 @@ H1: Give your centre a radiology team that never sleeps.
 Lead: Share a few details and we'll shape a plan around your scan volumes.
 
 Contact methods:
-• India — +91 98765 43210
+• India — +91 90451 15114
 • WhatsApp — +91 90451 15114 — Fastest reply — Message us on WhatsApp
 
 
@@ -554,7 +554,7 @@ Description: Send your details on WhatsApp — we'll take it from there.
 Fields:
 • Your name * — placeholder: Dr. Anita Rao
 • Email * — placeholder: you@centre.com
-• Phone * — placeholder: +91 98765 43210
+• Phone * — placeholder: +91 90451 15114
 • Centre name — placeholder: City Imaging Centre
 • How can we help? — placeholder: Monthly scan volume, modalities, hours you
   need covered…
@@ -591,7 +591,7 @@ Remote radiology reporting for imaging centres — MRI, CT, X-ray and ultrasound
 read by consultants.
 
 Contact:
-• +91 98765 43210
+• +91 90451 15114
 • WhatsApp — +91 90451 15114
 
 Coverage:
