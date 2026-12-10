@@ -16,7 +16,7 @@ CONTENTS
     TeleRadiVex — Teleradiology for MRI, CT, X-ray & Ultrasound
 
 02  Scans we read
-    Scans we read — MRI, CT, X-ray & Ultrasound reporting | TeleRadiVex
+    Scans we read — MRI, CT, X-ray & Ultrasound | TeleRadiVex
 
 03  Why TeleRadiVex
     Why TeleRadiVex — radiology support that fits your workflow
@@ -206,7 +206,7 @@ Link: Start a conversation
 
 ================================================================================
 PAGE 02 — SCANS WE READ
-Page title: Scans we read — MRI, CT, X-ray & Ultrasound reporting | TeleRadiVex
+Page title: Scans we read — MRI, CT, X-ray & Ultrasound | TeleRadiVex
 File: scans.html
 Meta description: MRI, CT, X-ray and ultrasound interpreted by sub-speciality
 radiologists. See the scans TeleRadiVex reports for imaging centres and
